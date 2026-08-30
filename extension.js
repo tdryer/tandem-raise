@@ -28,7 +28,7 @@ function onFocusWindowNotify() {
 
 function findSiblingWindow(window) {
     // Only vertically maximized windows can have a sibling
-    if (window.get_maximized() !== Meta.MaximizeFlags.VERTICAL) {
+    if (window.get_maximize_flags() !== Meta.MaximizeFlags.VERTICAL) {
         return null;
     }
     let windows = window.get_display().get_workspace_manager().get_active_workspace().list_windows();
@@ -38,7 +38,7 @@ function findSiblingWindow(window) {
         // Only consider windows on the same monitor
         let isSameMonitor = window.get_monitor() === candidateWindow.get_monitor();
         // Only consider vertically maximized windows
-        let isVerticallyMaximized = candidateWindow.get_maximized() === Meta.MaximizeFlags.VERTICAL;
+        let isVerticallyMaximized = candidateWindow.get_maximize_flags() === Meta.MaximizeFlags.VERTICAL;
         if (isOtherWindow && isSameMonitor && isVerticallyMaximized) {
             return candidateWindow;
         }
